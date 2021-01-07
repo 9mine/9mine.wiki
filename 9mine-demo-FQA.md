@@ -1,18 +1,18 @@
 9mine demo FQA
 
-1. I want to try
-2. What is 9mine
-3. What is 9minegrid 
+### 1. [I want to try](#i-want-to-try)
+### 2. What is 9mine
+### 3. What is 9minegrid 
 
-   3.1 Arch
+  ##  3.1 Arch
        
-     3.1.1 registry
+     # 3.1.1 registry
   
-     3.1.2 user registry
+     # 3.1.2 user registry
   
-     3.1.3 gridfiles     
+     # 3.1.3 gridfiles     
 
-   3.2 Kubernetes
+   ## 3.2 Kubernetes
  
      3.2.1 helm charts
 
@@ -26,7 +26,7 @@
 
 5. Feature list
 
-   5.1 Registry 
+   5.1 [Registry ](https://youtu.be/BxfSDycasUM) 
 
    5.2 Console
 
@@ -48,10 +48,21 @@
   
    6.2 No auth
 
-7. Feedback
+7. Use 9mine at localhost
    
-   7.1 Github issue flow
+   7.1 Install 9mine 
+
+   7.2 Install 9minegrid
+
+8. Feedback
    
-   7.2 I want to contribute!
-         
+   8.1 Github issue flow
+   
+   8.2 I want to contribute!
+
+***
   
+#I want to try
+
+
+Just install minetest client [in any way convenient for you](https://www.minetest.net/downloads/), the client is available for Win/OSX/Linux/BSD platforms, and connect to the demo.metacoma.io:32000 server. That's all!
