@@ -2,9 +2,9 @@
 
 ### 1. [I want to try](#i-want-to-try)
 ### 2. What is 9mine
-### 3. What is 9minegrid 
+### 3. [What is 9minegrid]
 
-  ##  3.1 Arch
+  3.1 [Arch](#9minegrid-arch)
        
      # 3.1.1 registry
   
@@ -66,3 +66,7 @@
 
 
 Just install minetest client [in any way convenient for you](https://www.minetest.net/downloads/), the client is available for Win/OSX/Linux/BSD platforms, and connect to the **demo.metacoma.io:32000** server. That's all!
+
+# 9minegrid arch
+
+![9minegrid arch](https://i.imgur.com/lwSdwJL.jpeg)
