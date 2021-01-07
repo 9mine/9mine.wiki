@@ -69,4 +69,4 @@ Just install minetest client [in any way convenient for you](https://www.minetes
 
 # 9minegrid arch
 
-![9minegrid arch](https://i.imgur.com/lwSdwJL.jpeg)
+![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
