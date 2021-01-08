@@ -1,7 +1,7 @@
-9mine demo FQA
+[minetest module](https://wiki.minetest.net/Mods)9mine demo FQA
 
 ### 1. [I want to try](#i-want-to-try)
-### 2. What is 9mine
+### 2. [What is 9mine](#what-is-9mine)
 ### 3. [What is 9minegrid]
 
   3.1 [Arch](#9minegrid-arch)
@@ -66,6 +66,10 @@
 
 
 Just install minetest client [in any way convenient for you](https://www.minetest.net/downloads/), the client is available for Win/OSX/Linux/BSD platforms, and connect to the **demo.metacoma.io:30000** server. That's all!
+
+# What is 9mine
+
+9mine is a [minetest module](https://wiki.minetest.net/Mods), written in [lua programming language](http://www.lua.org/about.html), that uses [lua9p library](https://github.com/iru-/lua9p/) to connect to remote [9p](http://9p.cat-v.org/) fileservers
 
 # 9minegrid arch
 
