@@ -69,7 +69,9 @@ Just install minetest client [in any way convenient for you](https://www.minetes
 
 # What is 9mine
 
-9mine is a [minetest module](https://wiki.minetest.net/Mods), written in [lua programming language](http://www.lua.org/about.html), that uses [lua9p library](https://github.com/iru-/lua9p/) to connect to remote [9p](http://9p.cat-v.org/) [fileservers](http://doc.cat-v.org/plan_9/4th_edition/papers/net/)
+9mine is a [minetest module](https://wiki.minetest.net/Mods), written in [lua programming language](http://www.lua.org/about.html), that uses [lua9p library](https://github.com/iru-/lua9p/) to connect to remote [9p](http://9p.cat-v.org/) [fileservers](http://doc.cat-v.org/plan_9/4th_edition/papers/net/) over TCP protocol. 
+
+9mine provides basic graphical tools and mechanisms for interacting with 9p world, like attach remote filesystem, create, write, read files and directories, [ndb/registry](http://man.cat-v.org/inferno/4/registry) browser and [read manuals](http://man.cat-v.org/)
 
 # 9minegrid arch
 
