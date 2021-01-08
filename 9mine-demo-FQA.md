@@ -1,4 +1,4 @@
-9mine demo FQA
+9mine demo FQA (FREQUENTLY QUESTIONED ANSWERS)
 
 ### 1. [I want to try](#i-want-to-try)
 ### 2. [What is 9mine](#what-is-9mine)
