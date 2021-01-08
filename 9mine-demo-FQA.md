@@ -65,7 +65,7 @@
 # I want to try
 
 
-Just install minetest client [in any way convenient for you](https://www.minetest.net/downloads/), the client is available for Win/OSX/Linux/BSD platforms, and connect to the **demo.metacoma.io:32000** server. That's all!
+Just install minetest client [in any way convenient for you](https://www.minetest.net/downloads/), the client is available for Win/OSX/Linux/BSD platforms, and connect to the **demo.metacoma.io:30000** server. That's all!
 
 # 9minegrid arch
 
