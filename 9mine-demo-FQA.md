@@ -26,6 +26,8 @@
 
    4.2 9front namespace
 
+### 4.3 cmdchan
+
 ### 5. Feature list
 
 ### 5.1 [Registry browser](#registry-browser) 
