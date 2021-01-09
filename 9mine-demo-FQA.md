@@ -38,9 +38,9 @@
 
 ### 5.6 [Reading man pages](#reading-man-pages)
 
-   5.7 Copy 
+### 5.7 [Copy](#copy)
 
-   5.8 Mv
+### 5.8 [Move](#move)
 
 6. Limitations
 
@@ -113,3 +113,13 @@ _Click to watch the video_
 _Click to watch the video_
 
 [![reading manuals](https://img.youtube.com/vi/3IgiMnMyFfs/0.jpg)](https://youtu.be/3IgiMnMyFfs)
+
+# Copy
+_Click to watch the video_
+
+[![copy](https://img.youtube.com/vi/HN5oSXqCk6A/0.jpg)](https://youtu.be/HN5oSXqCk6A)
+
+# Move
+_Click to watch the video_
+
+[![move](https://img.youtube.com/vi/p_Lw2uuyJHg/0.jpg)](https://youtu.be/p_Lw2uuyJHg)
