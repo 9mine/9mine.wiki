@@ -2,19 +2,19 @@
 
 ### 1. [I want to try](#i-want-to-try)
 ### 2. [What is 9mine](#what-is-9mine)
-### 3. [What is 9minegrid]
+### 3. [What is 9minegrid](#what-is-9minegrid)
 
-  3.1 [Arch](#9minegrid-arch)
+### 3.1 [architecture](#9minegrid-architecture)
        
-     # 3.1.1 registry
+### 3.1.1 registry
   
-     # 3.1.2 user registry
+### 3.1.2 user registry
   
-     # 3.1.3 gridfiles     
+### 3.1.3 gridfiles     
 
-   ## 3.2 Kubernetes
+### 3.2 Kubernetes
  
-     3.2.1 helm charts
+### 3.2.1 helm charts
 
    3.3 puff.a-b.xyz
 
@@ -24,19 +24,19 @@
 
    4.2 9front namespace
 
-5. Feature list
+### 5. Feature list
 
-   5.1 [Registry ](https://youtu.be/BxfSDycasUM) 
+### 5.1 [Registry browser](#registry-browser) 
 
-   5.2 Console
+### 5.2 [Execute shell commands](#execute-shell-commands)
 
-   5.3 Read/Write
+### 5.3 [File I/O operations](#file-io-operations)
 
-   5.4 Whereis
+### 5.4 [Whereis tool](#whereis-tool)
 
-   5.5 Cd 
+### 5.5 [Change directory](#change-directory)
 
-   5.6 Man pages
+### 5.6 [Reading man pages](#reading-man-pages)
 
    5.7 Copy 
 
@@ -73,6 +73,43 @@ Just install minetest client [in any way convenient for you](https://www.minetes
 
 9mine provides basic graphical tools and mechanisms for interacting with 9p world, like attach remote filesystem, create, write, read files and directories, [ndb/registry](http://man.cat-v.org/inferno/4/registry) browser and [read manuals](http://man.cat-v.org/)
 
-# 9minegrid arch
 
+# What is 9minegrid
+
+# 9minegrid architecture
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
+
+# Registry browser
+
+_Click to watch the video_
+
+[![registry browser](https://img.youtube.com/vi/BxfSDycasUM/0.jpg)](https://youtu.be/BxfSDycasUM)
+
+# Execute shell commands
+
+_Click to watch the video_
+
+[![execute shell commands](https://img.youtube.com/vi/Dij_8cabiuk/0.jpg)](https://youtu.be/Dij_8cabiuk)
+
+# File IO operations
+
+_Click to watch the video_
+
+[![file i/o operations](https://img.youtube.com/vi/G6STDcJwY5w/0.jpg)](https://youtu.be/G6STDcJwY5w)
+
+# Whereis Tool
+_Click to watch the video_
+
+[![whereis tool](https://img.youtube.com/vi/9WdsyV7rMGA/0.jpg)](https://youtu.be/9WdsyV7rMGA)
+
+
+# Change directory 
+_Click to watch the video_
+
+[![change directory](https://img.youtube.com/vi/9cImbCQHH7k/0.jpg)](https://youtu.be/9cImbCQHH7k)
+
+
+# Reading man pages
+_Click to watch the video_
+
+[![reading manuals](https://img.youtube.com/vi/3IgiMnMyFfs/0.jpg)](https://youtu.be/3IgiMnMyFfs)
