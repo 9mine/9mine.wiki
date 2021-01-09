@@ -1,5 +1,7 @@
 9mine demo FQA (FREQUENTLY QUESTIONED ANSWERS)
 
+![](https://i.imgur.com/ME8uskN.png)
+
 ### 1. [I want to try](#i-want-to-try)
 ### 2. [What is 9mine](#what-is-9mine)
 ### 3. [What is 9minegrid](#what-is-9minegrid)
@@ -18,7 +20,7 @@
 
    3.3 puff.a-b.xyz
 
-4. [User namespaces](#9mine-user-namespace] 
+### 4. [User namespaces](#9mine-user-namespace) 
 
    4.1 Inferno namespace
 
@@ -80,6 +82,9 @@ Just install minetest client [in any way convenient for you](https://www.minetes
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
 
 # 9mine user namespace
+
+
+
 
 ```
 # ------ How to create account in 9mine 
