@@ -4,7 +4,7 @@
 ### 2. [What is 9mine](#what-is-9mine)
 ### 3. [What is 9minegrid](#what-is-9minegrid)
 
-### 3.1 [architecture](#9minegrid-architecture)
+### 3.1 [Architecture](#9minegrid-architecture)
        
 ### 3.1.1 registry
   
@@ -18,7 +18,7 @@
 
    3.3 puff.a-b.xyz
 
-4. User namespaces
+4. [User namespaces](#9mine-user-namespace] 
 
    4.1 Inferno namespace
 
@@ -79,6 +79,43 @@ Just install minetest client [in any way convenient for you](https://www.minetes
 # 9minegrid architecture
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
 
+# 9mine user namespace
+
+```
+# ------ How to create account in 9mine 
+
+# First of all mount registry to obtain newuser fileserver
+
+; mount -A tcp!registry.dev.metacoma.io!30100 /mnt/registry 
+
+# Then, get address for newuser fileserver
+
+; ndb/regquery description 'user management' 
+tcp!user.dev.metacoma.io!30101 description 'user management'
+
+# Okay, let's mount this fileserver
+; mkdir /n/tcp!user.dev.metacoma.io!30101
+; mount -A tcp!user.dev.metacoma.io!30101 /n/tcp!user.dev.metacoma.io!30101
+; cd /n/tcp!user.dev.metacoma.io!30101
+; ls
+user
+
+# Cool! Now, we are ready to create 9mine account, just echo -n your_username to user file
+; echo -n alice >> user
+
+# Now, you can check how it's going
+; cat user
+
+# And then your personal namespace is ready and you can obtain 9p fileserver address from registry with using ndb/regquery
+
+; ndb/regquery user alice
+tcp!alice.users.dev.metacoma.io!30102 user alice
+
+; mount -A tcp!alice.users.dev.metacoma.io!30102 /n/9mine
+
+That's it!
+```
+
 # Registry browser
 
 _Click to watch the video_
@@ -123,3 +160,5 @@ _Click to watch the video_
 _Click to watch the video_
 
 [![move](https://img.youtube.com/vi/p_Lw2uuyJHg/0.jpg)](https://youtu.be/p_Lw2uuyJHg)
+
+
