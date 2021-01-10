@@ -6,17 +6,12 @@
 ### 2. [What is 9mine?](#what-is-9mine)
 ### 3. [What is 9minegrid?](#what-is-9minegrid)
 ### 3.1 [Architecture](#9minegrid-architecture)
-### 3.1.1 [Public registry of registries](#public-registry-of-registries)
-### 3.1.2 [Grid user registry](#9minegrid-user-registry)
-### 3.1.3 [User platforms/namespaces](#9minegrid-user-platforms)
-
-### 4. [User namespaces](#9mine-user-namespace) 
-
-   4.1 Inferno namespace
-
-   4.2 9front namespace
-
-### 4.3 cmdchan
+### 3.2 [Public registry of registries](#public-registry-of-registries)
+### 3.3 [Grid user registry](#9minegrid-user-registry)
+### 3.4 [User platforms/namespaces](#9minegrid-user-platforms)
+### 3.4.1 Inferno-based home platform
+### 3.4.2 9front-based home platform
+### 3.5 cmdchan
 
 ### 5. Feature list
 
@@ -207,7 +202,8 @@ tcp!bc2.users.demo.metacoma.io!30105
 # 9minegrid user platforms
 ![](https://i.imgur.com/ME8uskN.png)
 
-At the first login, each user is offered a choice in what OS he wants to use as a home platform, at this moment 9minegrid support only two namespaces types - 9front and inferno.t
+At the first login, each user is offered a choice in what OS he wants to use as a home platform, at this moment 9minegrid support only two namespaces types - 9front and inferno.
+
 The terms `home platform`/`home 9p namespace` should be understood as public 9p fileservers with "special" `cmdchan` fileserver and hosted on 9minegrid side without authentication. 
 
 
