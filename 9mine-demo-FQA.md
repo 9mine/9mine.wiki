@@ -89,12 +89,33 @@ Just install minetest client [in any way convenient for you](https://www.minetes
 
 # What is 9mine
 
-9mine is a [minetest module](https://wiki.minetest.net/Mods), written in [lua programming language](http://www.lua.org/about.html), that uses [lua9p library](https://github.com/iru-/lua9p/) to connect to remote [9p](http://9p.cat-v.org/) [fileservers](http://doc.cat-v.org/plan_9/4th_edition/papers/net/) over TCP protocol. 
+The main goal of our research - is a try to provide a multi-user UX ecosystem for visualization and collaborative interaction with different entities. 
+
+To achieve that goal, we are using powerful technologies under the hood, like inferno and 9front operating systems and Kubernetes as a deployment platform.
+
+Technically, 9mine it's [minetest module](https://wiki.minetest.net/Mods), written in Lua programming language, that uses [lua9p library](https://github.com/iru-/lua9p/) library for connection through the [9p2000](http://9p.cat-v.org/)(also known as Styx) protocol to the remote 9p [fileservers](http://doc.cat-v.org/plan_9/4th_edition/papers/net/) over TCP. 
+Also for the internal representation and navigation on file graphs, 9imne uses graphviz library. 
+
+For example, the basic view of a simple file tree
+![](https://i.imgur.com/Kk51qmG.jpg)
 
 9mine provides basic graphical tools and mechanisms for interacting with 9p world, like attach remote filesystem, create, write, read files and directories, [ndb/registry](http://man.cat-v.org/inferno/4/registry) browser and [read manuals](http://man.cat-v.org/)
 
 
 # What is 9minegrid
+
+9minegrid is a public 9p grid that was specially created for public access and demo purposes.
+
+In technical terms, 9minegrid is a set of inferno-os emulators, that started inside docker containers, that running inside Kubernetes pods, and also one virtual machine puff.a-b.xyz (special thanks to @okvik (kvik)) that provides for 9mine users the ability to use home-platforms based on 9front OS.
+
+9minegrid provides the following functionality for 9mine users:
+1. Personal home 9p namespace per each user. After connecting the 9mine user to the 9minegrid, a special environment is created for the user, which is based either on inferno-os or on 9front os -it depends on the user's choice. These namespaces have one unique feature - they (namespaces) have a special file server cmdchan, which provides the ability to run shell commands.
+2. Registry of public 9p fileservers, for ease of use and connection.
+3. Registry of users 9p fileservers, that is used to connect the user to their home 9p namespace (also known as a home platform). 
+4. Gridfiles - special 9p file server that stores the files necessary for 9minegrid to work
+5. Manualfs - another special 9p fileserver that stores manual pages for the inferno-os.
+6. User management fileserver used to create 9minegrid users namespaces 
+
 
 # 9minegrid architecture
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
