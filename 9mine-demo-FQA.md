@@ -251,7 +251,7 @@ Also, you can mount these fileservers on your local workstation too!
 
 # Cmdchan
 
-cmdchan fileserver originally was created to provide the ability to run shell commands inside 9minegrid user namespaces without using rcpu(4) or rstyxd(4) programs
+cmdchan fileserver originally was created to provide the ability to run shell commands inside 9minegrid user namespaces without using [rcpu(1)](http://man.cat-v.org/9front/1/rcpu) or [rstyxd(8)](http://man.cat-v.org/inferno/8/rstyxd) programs
 
 Inferno implementations is a bit ugly and based on file2chan utility
 ``` shell
@@ -296,7 +296,7 @@ bind /n/$SESSION/rc/fd0 $CMDCHAN_IN
 
 Lets take a looks at how it works with alice (inferno) and bob (9front) home namespaces
 
-```
+```shell
 # alice
 ; mount -A tcp!alice.users.demo.metacoma.io!30105 /n/9minegrid/users/alice
 ; echo 'echo this command will be executed in inferno shell >> /n/cmdchan/output' >> /n/9minegrid/users/alice/n/cmdchan/chan/cmd
