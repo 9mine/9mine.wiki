@@ -1,7 +1,7 @@
 9mine demo FQA (FREQUENTLY QUESTIONED ANSWERS)
 
 ![](https://i.imgur.com/ME8uskN.png)
-
+### 0. [Intro](#intro)
 ### 1. [I want to try](#i-want-to-try)
 ### 2. [What is 9mine](#what-is-9mine)
 ### 3. [What is 9minegrid](#what-is-9minegrid)
@@ -65,6 +65,22 @@
    8.2 I want to contribute!
 
 ***
+
+# Intro
+
+Greetings!
+
+For half of the year, our small team was working on research project 9mine, and finally, we've reached the point, when we can share with you our intermediate results!
+
+The current state of 9mine - it's a deep Proof of Concept stage, but at this moment the basic stuff works. We really want you to try it and give us your feedback
+
+_**But before continuing, we must warn you:**_
+
+1. Don't store IMPORTANT data in 9mine. The user-data will be erased on every 9minegrid restart, this can happen at any time because 9mine is in the active stage of development and we often fix critical problems
+2. Don't use passwords and other sensitive data in 9mine, at this moment, 9mine does not use encrypted data channels between client and server, all data is transmitted in PLAIN TEXT(!!!)
+3. Please, don't hack our public services and servers, we don't have any security protection.
+4. If the server suddenly crashes with an error, please wait 2-3 minutes and log in again - the server restarts automatically.
+
   
 # I want to try
 
