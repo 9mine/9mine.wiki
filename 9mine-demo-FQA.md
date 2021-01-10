@@ -7,8 +7,7 @@
 ### 3. [What is 9minegrid?](#what-is-9minegrid)
 ### 3.1 [Architecture](#9minegrid-architecture)
 ### 3.1.1 [Public registry of registries](#public-registry-of-registries)
-  
-### 3.1.2 user registry
+### 3.1.2 [Grid user registry](#9minegrid-user-registry)
   
 ### 3.1.3 gridfiles     
 
@@ -155,7 +154,7 @@ The registry is based on [ndb/registry(4)](http://man.cat-v.org/inferno/4/regist
 ```
 ; mount -A tcp!registry.demo.metacoma.io!30099 /mnt/registry
 ```
-And then you have able to get a list of public 9p fileservery
+And then you have able to get a list of public 9p fileserver
 ```
 ; cat /mnt/registry/index
 tcp!registry.demo.metacoma.io!30099 icon https://avatars0.githubusercontent.com/u/5146707?s=460&u=e6f304251aeaf8e719f6f1a41cc536f89aba317f&v=4 description 'Global registry' contact 9mine type registry
@@ -177,10 +176,7 @@ tcp!kamalatta.ddnss.de!9997 icon https://www.pngfind.com/pngs/m/285-2855578_png-
 ```
 
 Also, you can use [ndb/regqery(4)](http://man.cat-v.org/inferno/4/registry) tool to filter that list, for example, let's find the 9p fileservers with type "registry" 
-
-# 9mine user namespace
-
-```
+```shell
 ; ndb/regquery -n type registry
 tcp!registry.demo.metacoma.io!30099
 tcp!registry.demo.metacoma.io!30100
@@ -188,7 +184,30 @@ tcp!registry.9gridchan.org!6675
 tcp!registry.9gridchan.org!7675
 ```
 
+# 9minegrid user registry
 
+User registry is a public registry, listen on `tcp!registry.demo.metacoma.io:30099`, this registry contains a list of 9minegrid users namespaces.
+
+Using user-registry, 9minegrid determines which 9p namespace belongs to which user.
+
+For example, the following commands executed when user `alice` connects to the 9minegrid first time
+```sh
+# mount registry
+; mount -A tcp!registry.demo.metacoma.io!30099 /mnt/registry
+; cat /mnt/registry/index
+tcp!user.demo.metacoma.io!30101 description 'user management'
+tcp!alicen3.users.demo.metacoma.io!30102 user alicen3
+tcp!9front.demo.metacoma.io!40006 is sashko mountpoint unknown service exportfs sys puff
+tcp!9front.demo.metacoma.io!40007 is alicsn mountpoint unknown service exportfs sys puff
+tcp!manuals.demo.metacoma.io!30088 description manuals
+tcp!alicsn.users.demo.metacoma.io!30103 user alicsn
+tcp!9front.demo.metacoma.io!40008 is arch mountpoint unknown service exportfs sys puff
+tcp!arch.users.demo.metacoma.io!30104 user arch
+tcp!9front.demo.metacoma.io!40009 is bc2 mountpoint unknown service exportfs sys puff
+tcp!alice.users.demo.metacoma.io!30105 user alice
+# find 9p namespace for user alice
+; ndb/regquery -n user bc2
+tcp!bc2.users.demo.metacoma.io!30105
 ```
 # ------ How to create account in 9mine 
 
