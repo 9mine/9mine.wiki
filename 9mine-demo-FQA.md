@@ -3,12 +3,10 @@
 ![](https://i.imgur.com/ME8uskN.png)
 ### 0. [Intro](#intro)
 ### 1. [I want to try](#i-want-to-try)
-### 2. [What is 9mine](#what-is-9mine)
-### 3. [What is 9minegrid](#what-is-9minegrid)
-
+### 2. [What is 9mine?](#what-is-9mine)
+### 3. [What is 9minegrid?](#what-is-9minegrid)
 ### 3.1 [Architecture](#9minegrid-architecture)
-       
-### 3.1.1 registry
+### 3.1.1 [Public registry of registries](#public-registry-of-registries)
   
 ### 3.1.2 user registry
   
@@ -146,13 +144,49 @@ $ helm upgrade --install minetest 9mine/minetest --version 0.2.1 -f ./minetest.y
 ```
 All required docker images are available on docker hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
 
-
-
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
+
+# Public registry of registries
+
+In order to simplify the introduction into the amazing 9p world, we made a public registry of registries or "meta registry" that contains a list of all 9p public fileservers (without authentication) 
+
+The registry is based on [ndb/registry(4)](http://man.cat-v.org/inferno/4/registry) inferno tool and you can easily mount it straight form 9front/inferno
+
+```
+; mount -A tcp!registry.demo.metacoma.io!30099 /mnt/registry
+```
+And then you have able to get a list of public 9p fileservery
+```
+; cat /mnt/registry/index
+tcp!registry.demo.metacoma.io!30099 icon https://avatars0.githubusercontent.com/u/5146707?s=460&u=e6f304251aeaf8e719f6f1a41cc536f89aba317f&v=4 description 'Global registry' contact 9mine type registry
+tcp!registry.demo.metacoma.io!30100 icon https://avatars0.githubusercontent.com/u/5146707?s=460&u=e6f304251aeaf8e719f6f1a41cc536f89aba317f&v=4 description '9mine user registry' contact 9mine type registry
+tcp!registry.9gridchan.org!6675 icon https://safebytes.com/wp-content/uploads/2017/02/registry-icon.jpg description '9gridchan registry' contact mycroftiv type registry
+tcp!registry.9gridchan.org!7675 icon https://camo.githubusercontent.com/3f0e8eeb989a431168db50524198fddd4b31c25dbc88f8a3d66090bd0b6096b4/68747470733a2f2f7777772e646f636b65722e636f6d2f73697465732f64656661756c742f66696c65732f6f79737465722d72656769737472792d332e706e67 description '9gridchan public registry' contact mycroftiv type registry
+tcp!docs.a-b.xyz!909 icon https://image.flaticon.com/icons/png/512/2415/2415130.png description docs contact kvik type fileserver
+tcp!oat.nine.sirjofri.de!564 icon http://oat.nine.sirjofri.de/share.png description 'sirjofri fileserver' contact sirjofri type fileserver
+tcp!ftrv.se!564 icon https://pbs.twimg.com/media/DfQ5r3GW0AAwqQj.png:larg description 'sigrid fileserver' contact sigrid type fileserver
+tcp!9p.io!564 icon https://pspodcasting.net/dan/blog/2019/images/bunny_white.png description 9p.io contact 9p.io type fileserver
+tcp!postnix.pw!564 icon https://avatars2.githubusercontent.com/u/1994498?s=460&u=b518fec9fae7d02f3d12028f1c7ec8aa7bf9cdb9&v=4 description postnix contact henesy type fileserver
+tcp!postnix.pw!626 icon https://avatars2.githubusercontent.com/u/1994498?s=460&u=b518fec9fae7d02f3d12028f1c7ec8aa7bf9cdb9&v=4 description 'Audio manuals' contact henesy type fileserver
+tcp!postnix.pw!465 icon https://avatars2.githubusercontent.com/u/1994498?s=460&u=b518fec9fae7d02f3d12028f1c7ec8aa7bf9cdb9&v=4 description 'The web mirrors of misc (9) projects' contact henesy type fileserver
+tcp!contrib.9front.org!564 icon http://iwp9.org/glenda.png description contrib contact 9front type fileserver
+tcp!9front.org!7734 icon http://iwp9.org/glenda.png description contrib contact 9front type fileserver
+tcp!coeus.antares-labs.eu!65009 icon http://iwp9.org/glenda.png description gridbiblia contact gridbiblia type fileserver
+tcp!kamalatta.ddnss.de!999 icon https://photos.smugmug.com/PAGES/Webitems/i-D574vN4/1/739083c8/L/STOCK_IMAGES-1-L.png description guestbook contact kamalatta type fileserver
+tcp!kamalatta.ddnss.de!9997 icon https://www.pngfind.com/pngs/m/285-2855578_png-file-svg-icon-chat-png-transparent-png.png description chat contact kamalatta type fileserver
+```
+
+Also, you can use [ndb/regqery(4)](http://man.cat-v.org/inferno/4/registry) tool to filter that list, for example, let's find the 9p fileservers with type "registry" 
 
 # 9mine user namespace
 
-
+```
+; ndb/regquery -n type registry
+tcp!registry.demo.metacoma.io!30099
+tcp!registry.demo.metacoma.io!30100
+tcp!registry.9gridchan.org!6675
+tcp!registry.9gridchan.org!7675
+```
 
 
 ```
