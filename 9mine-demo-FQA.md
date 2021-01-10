@@ -316,8 +316,9 @@ How it looks in 9mine. _Click to watch the video_
 
 # Inferno platforms
 
-Let's take a look what happens, when 9mine write username to 'user' file
-As you can remember, the inferno platforms are created by writing a username in to /n/9minegrid/user/user file
+Let's take a look at what happens when 9mine write username to 'user' file
+As described in [9minegrid user platforms](#9minegrid-user-platforms) chapter, the inferno platforms are created by writing a username to  `/n/9minegrid/user/user` file.
+
 Let's look at it in more detail
 ```shell
 # mount user management filesystem
@@ -327,8 +328,64 @@ tcp!user.demo.metacoma.io!30101
 ; mount -A tcp!user.demo.metacoma.io!30101 /n/9minegrid/user
 ; echo -n alice >> /n/9minegrid/user/user
 ```
+`/n/9minegrid/user/user` file served by [sh-file2chan(1)](http://man.postnix.pw/inferno-oS/1/sh-file2chan) application, that handle "write" operations and execute `os /usr/inferno-os/9mine/newuser.sh` bash script
 
+```shell
+file2chan $CMD_CHAN_DIR^/user {
+ if {~ ${rget offset} 0} {
+   cat $output_file | putrdata
+   rm $output_file
+ } {
+   rread ''
+ }
+} {
+  os /bin/sh /usr/inferno-os/9mine/newuser.sh ${rget data} >$output_file >>[2]$output_file 
+}
+```
+`/usr/inferno-os/9mine/newuser.sh` creates a new file tree, finds a free TCP port to export] 9p filesystem, and starts a new instance of linux inferno emulator. As you can remember, all these actions happen in docker container, inside kubernetes pod.
 
+```shell
+# create a file tree 
+mkdir -p ${USER_ROOT}
+cd ${USER_ROOT}
+mkdir -p net dev prog chan fd env mnt
+cp -r ${INFERNO_ROOT}/lib ${INFERNO_ROOT}/dis .
+# ....
+# find a free TCP port
+DEFAULT_TCP_PORT=30103
+TCP_PORT=`netstat -nlp | awk '/:30[12].. / {print $4}' | sort -r | awk -F: '{print $NF+1; exit}'`
+# .... 
+# export filesystem and register 9p fileserver in user-registry at tcp!registry.demo.metacoma.io!30099
+grid/reglisten -A -r user $USERNAME 'tcp!*!'^$PORT { export / & }
+# ....
+# start new inferno emulator
+/usr/bin/emu-g -r $USER_ROOT < /dev/null > /dev/null &
+```
+Also, the full workflow you can find here
+https://github.com/9mine/9minegrid-infra/blob/055cd293a993b5d9850e29a87c2e9b8c0b6714d8/user-registry.yml#L66
+
+# 9front platform
+
+Let's take a look at what happens when 9minegrid user has selected 9front os as the home platform.
+
+```
+; echo -n bob >> /n/9minegrid/user/9front
+```
+
+`/n/9minegrid/user/9front` file server by [sh-file2chan(1)](http://man.postnix.pw/inferno-oS/1/sh-file2chan) application and execute [drawterm](https://code.9front.org/hg/drawterm) for create a new 9front namespace.
+
+Thanks for [@Tevo45](https://github.com/Tevo45), he provides a [patch](https://github.com/9mine/inferno-os/commit/5b877f0b69b7a95c7d326133382d26dafecdb73b) to compile [drawterm](https://code.9front.org/hg/drawterm) for Linux without GUI dependencies. 
+
+The drawterm command looks like
+```shell
+echo $CPU_PASSWORD | drawterm -G -h $CPU_HOST -a $CPU_HOST -u $CPU_USER -c "
+rm /srv/$GRIDFILES; 
+9fs $GRIDFILES /n/gridfiles; 
+auth/newns -n /n/gridfiles/9mine/files/9front/9mine.ns rc -c 'echo rc start; 
+rm /srv/$GRIDFILES; 
+9fs $GRIDFILES /n/gridfiles; 
+. /n/gridfiles/9mine/files/9front/newuser.rc $USERNAME; echo rc-end'" &
+```
 
 
 # Registry browser
