@@ -1,6 +1,6 @@
 9mine demo FQA (FREQUENTLY QUESTIONED ANSWERS)
 
-![](https://i.imgur.com/ME8uskN.png)
+
 ### 0. [Intro](#intro)
 ### 1. [I want to try](#i-want-to-try)
 ### 2. [What is 9mine?](#what-is-9mine)
@@ -8,14 +8,7 @@
 ### 3.1 [Architecture](#9minegrid-architecture)
 ### 3.1.1 [Public registry of registries](#public-registry-of-registries)
 ### 3.1.2 [Grid user registry](#9minegrid-user-registry)
-  
-### 3.1.3 gridfiles     
-
-### 3.2 Kubernetes
- 
-### 3.2.1 helm charts
-
-   3.3 puff.a-b.xyz
+### 3.1.3 [User platforms/namespaces](#9minegrid-user-platforms)
 
 ### 4. [User namespaces](#9mine-user-namespace) 
 
@@ -209,6 +202,16 @@ tcp!alice.users.demo.metacoma.io!30105 user alice
 ; ndb/regquery -n user alice
 tcp!bc2.users.demo.metacoma.io!30105
 ```
+
+
+# 9minegrid user platforms
+![](https://i.imgur.com/ME8uskN.png)
+
+At the first login, each user is offered a choice in what OS he wants to use as a home platform, at this moment 9minegrid support only two namespaces types - 9front and inferno.t
+The terms `home platform`/`home 9p namespace` should be understood as public 9p fileservers with "special" `cmdchan` fileserver and hosted on 9minegrid side without authentication. 
+
+
+
 
 # Registry browser
 
