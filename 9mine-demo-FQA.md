@@ -9,9 +9,10 @@
 ### 3.2 [Public registry of registries](#public-registry-of-registries)
 ### 3.3 [Grid user registry](#9minegrid-user-registry)
 ### 3.4 [User platforms/namespaces](#9minegrid-user-platforms)
-### 3.4.1 Inferno-based home platform
-### 3.4.2 9front-based home platform
-### 3.5 cmdchan
+### 3.4.1 [Cmdchan](#cmdchan)
+### 3.4.2 Inferno-based home platform
+### 3.4.3 9front-based home platform
+
 
 ### 5. Feature list
 
@@ -241,12 +242,18 @@ In the case when the user (`bob` for example) has selected 9front-based home pla
 tcp!9front.demo.metacoma.io!40011 
 ```
 
-Also, you can mount these fileservers to your local workstation!
+Also, you can mount these fileservers on your local workstation too!
 ```shell
 ; mount -A tcp!alice.users.demo.metacoma.io!30105 /n/9minegrid/users/alice
 ; mount -A tcp!9front.demo.metacoma.io!40011 /n/9minegrid/users/bob
 ;
 ```
+
+# Cmdchan
+
+cmdchan fileserver originally was created to provide the ability to run shell commands inside 9minegrid user namespaces without using rcpu(4) or rstyxd(4) programs
+
+The implementation 
 
 
 # Registry browser
