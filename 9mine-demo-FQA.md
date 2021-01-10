@@ -175,14 +175,14 @@ tcp!registry.9gridchan.org!7675
 
 # 9minegrid user registry
 
-User registry is a public registry, listen on `tcp!registry.demo.metacoma.io:30099`, this registry contains a list of 9minegrid users namespaces.
+User registry is a public registry, listen on `tcp!registry.demo.metacoma.io:30100`, this registry contains a list of 9minegrid users namespaces.
 
 Using user-registry, 9minegrid determines which 9p namespace belongs to which user.
 
 For example, the following commands executed when user `alice` connects to the 9minegrid first time
 ```sh
 # mount registry
-; mount -A tcp!registry.demo.metacoma.io!30099 /mnt/registry
+; mount -A tcp!registry.demo.metacoma.io!30100 /mnt/registry
 ; cat /mnt/registry/index
 tcp!user.demo.metacoma.io!30101 description 'user management'
 tcp!alicen3.users.demo.metacoma.io!30102 user alicen3
@@ -207,12 +207,12 @@ At the first login, each user is offered a choice in what OS he wants to use as 
 
 The terms `home platform`/`home 9p namespace` should be understood as public 9p fileservers with "special" `cmdchan` fileserver and hosted on 9minegrid side without authentication. 
 
-After user selected the type of home platform, 9mine minetest server-side mod will perform the following actions
+After the user selected the type of home platform, 9mine minetest server-side mod will perform the following actions
 
 First of all, 9mine server-side connect to user-registry to find `user management` 9p fileserver
 ```shell
 # mount
-; mount -A tcp!registry.demo.metacoma.io!30099 /n/9minegrid/user-registry
+; mount -A tcp!registry.demo.metacoma.io!30100 /n/9minegrid/user-registry
 # and find user management fileserver
 ; ndb/regquery -n user management
 tcp!user.demo.metacoma.io!30101
@@ -253,7 +253,61 @@ Also, you can mount these fileservers on your local workstation too!
 
 cmdchan fileserver originally was created to provide the ability to run shell commands inside 9minegrid user namespaces without using rcpu(4) or rstyxd(4) programs
 
-The implementation 
+Inferno implementations is a bit ugly and based on file2chan utility
+``` shell
+CMD_CHAN_DIR = /n/cmdchan/chan
+test -d $CMD_CHAN_DIR || mkdir -p $CMD_CHAN_DIR
+output_file := /n/cmdchan/tmp_output_file
+# add cmdchan
+file2chan $CMD_CHAN_DIR^/cmd {
+ if {~ ${rget offset} 0} {
+   cat $output_file | putrdata
+   rm $output_file
+ } {
+   rread ''
+ }
+} {
+  sh -n -c ${rget data} >$output_file >>[2]$output_file
+}
+```
+Cmdchan implementation for 9front uses [mq](http://src.a-b.xyz/mq) (thank again to [@okvik](https://github.com/okvik) kvik) 
+```shell
+NAME=$1
+SESSION=cmdchan-$NAME
+      
+CMDCHAN_ROOT = /n/cmdchan/
+     
+      
+cd /usr/glenda/mq
+./mq -s $SESSION
+mount -c /srv/$SESSION /n/$SESSION
+      
+rm -rf $CMDCHAN_ROOT
+ramfs -m $CMDCHAN_ROOT
+mkdir -p $CMDCHAN_ROOT/chan
+CMDCHAN_IN = $CMDCHAN_ROOT/chan/cmd
+mkdir -p /n/$SESSION/rc
+touch /n/$SESSION/rc/fd0 $CMDCHAN_IN
+      
+rc -i < /n/$SESSION/rc/fd0 &
+      
+bind /n/$SESSION/rc/fd0 $CMDCHAN_IN
+```
+
+Lets take a looks at how it works with alice (inferno) and bob (9front) home namespaces
+
+```
+# alice
+; mount -A tcp!alice.users.demo.metacoma.io!30105 /n/9minegrid/users/alice
+; echo 'echo this command will be executed in inferno shell >> /n/cmdchan/output' >> /n/9minegrid/users/alice/n/cmdchan/chan/cmd
+; cat /n/9minegrid/users/alice/n/cmdchan/output
+this command will be executed in inferno shell
+# bob 
+; mount -A tcp!9front.demo.metacoma.io!40014 /n/9minegrid/users/bob
+; echo 'echo this command will be executed in 9front rc shell >> /n/cmdchan/output' >> /n/9minegrid/users/bob/n/cmdchan/chan/cmd
+; cat /n/9minegrid/users/bob/n/cmdchan/output
+echo this command will be executed in 9front rc shell
+```
 
 
 # Registry browser
