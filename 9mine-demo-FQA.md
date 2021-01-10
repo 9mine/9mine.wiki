@@ -195,7 +195,7 @@ tcp!9front.demo.metacoma.io!40009 is bc2 mountpoint unknown service exportfs sys
 tcp!alice.users.demo.metacoma.io!30105 user alice
 # find 9p namespace for user alice
 ; ndb/regquery -n user alice
-tcp!bc2.users.demo.metacoma.io!30105
+tcp!alice.users.demo.metacoma.io!30105
 ```
 
 
@@ -206,7 +206,47 @@ At the first login, each user is offered a choice in what OS he wants to use as 
 
 The terms `home platform`/`home 9p namespace` should be understood as public 9p fileservers with "special" `cmdchan` fileserver and hosted on 9minegrid side without authentication. 
 
+After user selected the type of home platform, 9mine minetest server-side mod will perform the following actions
 
+First of all, 9mine server-side connect to user-registry to find `user management` 9p fileserver
+```shell
+# mount
+; mount -A tcp!registry.demo.metacoma.io!30099 /n/9minegrid/user-registry
+# and find user management fileserver
+; ndb/regquery -n user management
+tcp!user.demo.metacoma.io!30101
+```
+Then, connect user management fileserver
+```shell
+; mount -A tcp!user.demo.metacoma.io!30101 /n/9minegrid/user
+; ls -ltr /n/9minegrid/user
+--rw-rw---- M 16 root root 0 Dec 17 11:05 /n/9minegrid/user/9front
+--rw-rw---- M 16 root root 0 Dec 17 11:05 /n/9minegrid/user/user
+```
+
+Let's assume that user `alice` has  selected inferno platform, it leads to that 9mine minetest server-side mod will write `alice` username to `/n/9minegrid/user/user` file, and then `alice` 9p namespace will appear in user-registry, and it can be found using ndb/registry grid tool with `user alice` filter
+
+In shell commmands it's looks like:
+```shell
+; echo -n alice >> /n/9minegrid/user/user
+; ndb/reguqery -n user alice
+tcp!alice.users.demo.metacoma.io!30105
+```
+
+In the case when the user (`bob` for example) has selected 9front-based home platform, then 9mine serverside module will perform the same actions with `/n/9mindgrid/user/9front` file and ndb/regquery(4) filter will be changed to to `is bob`
+
+```shell
+; echo -n bob >> /n/9minegrid/user/9front
+; ndb/reguqery -n is bob
+tcp!9front.demo.metacoma.io!40011 
+```
+
+Also, you can mount these fileservers to your local workstation!
+```shell
+; mount -A tcp!alice.users.demo.metacoma.io!30105 /n/9minegrid/users/alice
+; mount -A tcp!9front.demo.metacoma.io!40011 /n/9minegrid/users/bob
+;
+```
 
 
 # Registry browser
