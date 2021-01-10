@@ -206,9 +206,9 @@ tcp!arch.users.demo.metacoma.io!30104 user arch
 tcp!9front.demo.metacoma.io!40009 is bc2 mountpoint unknown service exportfs sys puff
 tcp!alice.users.demo.metacoma.io!30105 user alice
 # find 9p namespace for user alice
-; ndb/regquery -n user bc2
+; ndb/regquery -n user alice
 tcp!bc2.users.demo.metacoma.io!30105
-
+```
 
 # Registry browser
 
