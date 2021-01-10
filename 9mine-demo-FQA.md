@@ -1,5 +1,6 @@
 9mine demo FQA (FREQUENTLY QUESTIONED ANSWERS)
 
+![](https://i.ibb.co/PTMPqBH/9mine-propaganda.png)
 
 ### 0. [Intro](#intro)
 ### 1. [I want to try](#i-want-to-try)
@@ -10,8 +11,8 @@
 ### 3.3 [Grid user registry](#9minegrid-user-registry)
 ### 3.4 [User platforms/namespaces](#9minegrid-user-platforms)
 ### 3.4.1 [Cmdchan](#cmdchan)
-### 3.4.2 Inferno-based home platform
-### 3.4.3 9front-based home platform
+### 3.4.2 [Inferno-based home platform](#inferno-platforms)
+### 3.4.3 [9front-based home platform](#9front-platforms)
 
 
 ### 5. Feature list
@@ -294,7 +295,7 @@ rc -i < /n/$SESSION/rc/fd0 &
 bind /n/$SESSION/rc/fd0 $CMDCHAN_IN
 ```
 
-Lets take a looks at how it works with alice (inferno) and bob (9front) home namespaces
+Let's take a looks at how it works with alice (inferno) and bob (9front) home namespaces
 
 ```shell
 # alice
@@ -309,9 +310,26 @@ this command will be executed in inferno shell
 this command will be executed in 9front rc shell
 ```
 
-How it looks in 9mine. _Click to watch the video _
+How it looks in 9mine. _Click to watch the video_
 
 [![minetest console](https://img.youtube.com/vi/GQvHky-NoCM/0.jpg)](https://youtu.be/GQvHky-NoCM)
+
+# Inferno platforms
+
+Let's take a look what happens, when 9mine write username to 'user' file
+As you can remember, the inferno platforms are created by writing a username in to /n/9minegrid/user/user file
+Let's look at it in more detail
+```shell
+# mount user management filesystem
+; mount -A tcp!registry.demo.metacoma.io!30099 /mnt/registry
+; ndb/regquery -n user management
+tcp!user.demo.metacoma.io!30101 
+; mount -A tcp!user.demo.metacoma.io!30101 /n/9minegrid/user
+; echo -n alice >> /n/9minegrid/user/user
+```
+
+
+
 
 # Registry browser
 
