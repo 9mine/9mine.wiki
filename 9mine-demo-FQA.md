@@ -306,9 +306,12 @@ this command will be executed in inferno shell
 ; mount -A tcp!9front.demo.metacoma.io!40014 /n/9minegrid/users/bob
 ; echo 'echo this command will be executed in 9front rc shell >> /n/cmdchan/output' >> /n/9minegrid/users/bob/n/cmdchan/chan/cmd
 ; cat /n/9minegrid/users/bob/n/cmdchan/output
-echo this command will be executed in 9front rc shell
+this command will be executed in 9front rc shell
 ```
 
+How it looks in 9mine. _Click to watch the video _
+
+[![minetest console](https://img.youtube.com/vi/GQvHky-NoCM/0.jpg)](https://youtu.be/GQvHky-NoCM)
 
 # Registry browser
 
