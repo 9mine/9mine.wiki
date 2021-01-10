@@ -372,20 +372,72 @@ Let's take a look at what happens when 9minegrid user has selected 9front os as 
 ; echo -n bob >> /n/9minegrid/user/9front
 ```
 
-`/n/9minegrid/user/9front` file server by [sh-file2chan(1)](http://man.postnix.pw/inferno-oS/1/sh-file2chan) application and execute [drawterm](https://code.9front.org/hg/drawterm) for create a new 9front namespace.
+`/n/9minegrid/user/9front` file served by [sh-file2chan(1)](http://man.postnix.pw/inferno-oS/1/sh-file2chan) application and execute [drawterm](https://code.9front.org/hg/drawterm) for create a new 9front namespace.
 
 Thanks for [@Tevo45](https://github.com/Tevo45), he provides a [patch](https://github.com/9mine/inferno-os/commit/5b877f0b69b7a95c7d326133382d26dafecdb73b) to compile [drawterm](https://code.9front.org/hg/drawterm) for Linux without GUI dependencies. 
 
 The drawterm command looks like
 ```shell
-echo $CPU_PASSWORD | drawterm -G -h $CPU_HOST -a $CPU_HOST -u $CPU_USER -c "
-rm /srv/$GRIDFILES; 
-9fs $GRIDFILES /n/gridfiles; 
-auth/newns -n /n/gridfiles/9mine/files/9front/9mine.ns rc -c 'echo rc start; 
-rm /srv/$GRIDFILES; 
-9fs $GRIDFILES /n/gridfiles; 
-. /n/gridfiles/9mine/files/9front/newuser.rc $USERNAME; echo rc-end'" &
+export CPU_HOST=9front.demo.metacoma.io
+export GRIDFILES='tcp!files.demo.metacoma.io!30098
+echo $CPU_PASSWORD | drawterm -G -h $CPU_HOST -a $CPU_HOST -u $CPU_USER -c "      # connect to 9front.demo.metacoma.io and authenticate under $CPU_USER
+  rm /srv/$GRIDFILES; 
+  9fs $GRIDFILES /n/gridfiles;                                                    # mount tcp!file.demo.metacoma.io!30098
+  auth/newns -n /n/gridfiles/9mine/files/9front/9mine.ns rc -c '                  # create new ns 
+    echo rc start;              
+    rm /srv/$GRIDFILES; 
+    9fs $GRIDFILES /n/gridfiles;                                                  # mount gridfiles inside new ns 
+    . /n/gridfiles/9mine/files/9front/newuser.rc $USERNAME;                       # execute rc ns entrypoint script
+    echo rc-end
+  '
+" &
 ```
+The namespace "entrypoint" is  `newuser.rc` script for configuring the new namespace, find free TCP port to export 9p fileserver, and registrer it in user-registry at `tcp!registry.demo.metacoma.io!30099` using 9front implementation of [gridlisten1](http://wiki.9gridchan.org/gridlisten1/index.html) by [@microftiv](http://wiki.9gridchan.org/Mycroftiv_dev_notes/index.html)
+
+```shell
+MIN_PORT=40000
+MAX_PORT=50000
+      
+PORT=`{netstat -n | awk -v 'MIN_PORT='$MIN_PORT -v 'MAX_PORT='$MAX_PORT '/Listen/ && ($5 >= MIN_PORT && $5 <= MAX_PORT) { print $5 }' | sort -rn | awk -v 'MIN_PORT='$MIN_PORT 'BEGIN { port = MIN_PORT} { port = $0 + 1; exit } END { print port }'}
+      
+rm /srv/registry.demo.metacoma.io!30100 /srv/tcp!root.9gridchan.org!564
+9fs tcp!registry.demo.metacoma.io!30100 /mnt/registry
+9fs tcp!root.9gridchan.org!564 /n/gridfs/
+myip=9front.demo.metacoma.io
+/n/gridfs/amd64/bin/gridlisten1 -d $NAME -tv 'tcp!*!'$PORT exportfs -r / &
+```
+
+`/n/gridfiles/9mine/files/9front/9mine.ns` is a typical 9front namespace
+```shell
+bind  /root /root
+mount -aC '#s/boot' /root
+bind  / /
+bind -a /root /
+mount -a '#s/boot' /
+bind -c #s /srv
+bind  '#c' /dev
+bind  '#d' /fd
+bind -c '#e' /env
+bind  '#p' /proc
+bind  '#σ' /shr
+bind -a '#¤' /dev
+bind -a '#¶' /dev
+bind  /mnt /mnt
+mount -b '#s/factotum' /mnt
+bind  /n /n
+mount -a '#s/slashn' /n
+mount -a '#s/slashmnt' /mnt
+bind  /mnt/exportfs /mnt/exportfs
+mount -a '#s/mntexport' /mnt/exportfs
+bind  /amd64/bin /bin
+bind -a /rc/bin /bin
+bind  /net /net
+bind -a '#l' /net
+bind -a '#I' /net
+mount -a '#s/cs' /net
+mount -a '#s/dns' /net
+```
+
 
 
 # Registry browser
