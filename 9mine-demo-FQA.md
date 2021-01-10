@@ -122,7 +122,7 @@ Most of the 9minegrid services is inferno emulator running inside docker contain
 
 There are only one exception - 9front.demo.metacoma.io (puff.a-b.xyz, thank you for @okvik kvik again) for hosting "9front home" platforms (9p namespaces) inside 9mingrid.
 
-We are using helm for deployment of core 9minegrid services. The repository of helm charts [here https://github.com/9mine/charts](https://github.com/9mine/charts)
+We are using helm for deployment of core 9minegrid services. The repository of helm charts you can find here [https://github.com/9mine/charts](https://github.com/9mine/charts)
 
 On each git commit in charts repository, github will trigger [release pipeline](https://github.com/9mine/charts/blob/main/.github/workflows/release.yaml) in github actions, that build and publish helm repo to [github pages site](https://9mine.github.io/charts)
 
@@ -144,7 +144,7 @@ $ helm upgrade --install manuals 9mine/inferno --version 0.4.3 -f ./manuals.yml
 # install minetest server with 9mine mod
 $ helm upgrade --install minetest 9mine/minetest --version 0.2.1 -f ./minetest.yml
 ```
-All required docker images are available on docker hub: ![https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
+All required docker images are available on docker hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
 
 
 
