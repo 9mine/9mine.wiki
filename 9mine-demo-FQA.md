@@ -118,6 +118,36 @@ In technical terms, 9minegrid is a set of inferno-os emulators, that started ins
 
 
 # 9minegrid architecture
+Most of the 9minegrid services is inferno emulator running inside docker container, which,  in turn, work inside kubernetes pods. 
+
+There are only one exception - 9front.demo.metacoma.io (puff.a-b.xyz, thank you for @okvik kvik again) for hosting "9front home" platforms (9p namespaces) inside 9mingrid.
+
+We are using helm for deployment of core 9minegrid services. The repository of helm charts [here https://github.com/9mine/charts](https://github.com/9mine/charts)
+
+On each git commit in charts repository, github will trigger [release pipeline](https://github.com/9mine/charts/blob/main/.github/workflows/release.yaml) in github actions, that build and publish helm repo to [github pages site](https://9mine.github.io/charts)
+
+[9minegrid-infra](https://github.com/9mine/9minegrid-infra) repo contains helm values for deployment helm charts.
+
+The full 9minegrid deployment procedure looks like:
+
+```bash
+$ helm repo add 9mine https://9mine.github.io/charts
+$ helm repo update
+# install global registry
+$ helm upgrade --install registry 9mine/inferno --version 0.4.1 -f registry.yml
+# install user registry
+$ helm upgrade --install user-registry 9mine/inferno --version 0.4.1 -f user-registry.yml
+# install gridfiles
+$ helm upgrade --install gridfiles 9mine/inferno --version 0.4.2 -f ./gridfiles.yml
+# install manuals
+$ helm upgrade --install manuals 9mine/inferno --version 0.4.3 -f ./manuals.yml
+# install minetest server with 9mine mod
+$ helm upgrade --install minetest 9mine/minetest --version 0.2.1 -f ./minetest.yml
+```
+All required docker images are available on docker hub: ![https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
+
+
+
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
 
 # 9mine user namespace
