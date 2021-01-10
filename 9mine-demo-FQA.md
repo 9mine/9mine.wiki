@@ -94,7 +94,7 @@ The main goal of our research - is a try to provide a multi-user UX ecosystem fo
 To achieve that goal, we are using powerful technologies under the hood, like inferno and 9front operating systems and Kubernetes as a deployment platform.
 
 Technically, 9mine it's [minetest module](https://wiki.minetest.net/Mods), written in Lua programming language, that uses [lua9p library](https://github.com/iru-/lua9p/) library for connection through the [9p2000](http://9p.cat-v.org/)(also known as Styx) protocol to the remote 9p [fileservers](http://doc.cat-v.org/plan_9/4th_edition/papers/net/) over TCP. 
-Also for the internal representation and navigation on file graphs, 9imne uses graphviz library. 
+Also for the internal representation and navigation on file graphs, 9imne uses [graphviz](https://graphviz.org/) library. 
 
 For example, the basic view of a simple file tree
 ![](https://i.imgur.com/Kk51qmG.jpg)
