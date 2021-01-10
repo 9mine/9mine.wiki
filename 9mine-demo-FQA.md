@@ -208,40 +208,7 @@ tcp!alice.users.demo.metacoma.io!30105 user alice
 # find 9p namespace for user alice
 ; ndb/regquery -n user bc2
 tcp!bc2.users.demo.metacoma.io!30105
-```
-# ------ How to create account in 9mine 
 
-# First of all mount registry to obtain newuser fileserver
-
-; mount -A tcp!registry.dev.metacoma.io!30100 /mnt/registry 
-
-# Then, get address for newuser fileserver
-
-; ndb/regquery description 'user management' 
-tcp!user.dev.metacoma.io!30101 description 'user management'
-
-# Okay, let's mount this fileserver
-; mkdir /n/tcp!user.dev.metacoma.io!30101
-; mount -A tcp!user.dev.metacoma.io!30101 /n/tcp!user.dev.metacoma.io!30101
-; cd /n/tcp!user.dev.metacoma.io!30101
-; ls
-user
-
-# Cool! Now, we are ready to create 9mine account, just echo -n your_username to user file
-; echo -n alice >> user
-
-# Now, you can check how it's going
-; cat user
-
-# And then your personal namespace is ready and you can obtain 9p fileserver address from registry with using ndb/regquery
-
-; ndb/regquery user alice
-tcp!alice.users.dev.metacoma.io!30102 user alice
-
-; mount -A tcp!alice.users.dev.metacoma.io!30102 /n/9mine
-
-That's it!
-```
 
 # Registry browser
 
