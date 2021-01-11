@@ -484,6 +484,9 @@ _Click to watch the video_
 # Limitations
 
 * Blocking I/O network operations. 
+
+  Github Issue [#76](https://github.com/9mine/9mine/issues/76)
+
 * 9p authentication/authorization is doesn't support 
 
   Github issue [#7](https://github.com/iru-/lua9p/issues/7)
