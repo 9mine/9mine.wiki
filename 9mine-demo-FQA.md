@@ -2,8 +2,8 @@
 
 ![](https://i.ibb.co/PTMPqBH/9mine-propaganda.png)
 
-### 0. [Intro](#intro)
-### 1. [I want to try](#i-want-to-try)
+### 0. [Hello!](#hello)
+### 1. [Try it out](#try-it-out)
 ### 2. [What is 9mine?](#what-is-9mine)
 ### 3. [What is 9minegrid?](#what-is-9minegrid)
 ### 3.1 [Architecture](#9minegrid-architecture)
@@ -29,67 +29,63 @@
 
 ***
 
-# Intro
+# Hello!
 
-Greetings!
+After half a year of working on a research project we've called 9mine we reached the point where we want to share some of our results with you.
 
-For half of the year, our small team was working on research project 9mine, and finally, we've reached the point, when we can share with you our intermediate results!
+9mine is in a deep proof of concept stage but the basic functionality is there and works well enough that we'd like more people to play with it and provide feedback to help us direct our future work.
 
-The current state of 9mine - it's a deep Proof of Concept stage, but at this moment the basic stuff works. We really want you to try it and give us your feedback
+Before continuing **we must warn you** of the caveats that you should be aware of prior to interacting with 9mine:
 
-_**But before continuing, we must warn you:**_
+1. Don't use 9mine to store important data as all data goes away after a restart of our services -- which happens all the time during development.
+2. Don't use 9mine to store or use sensitive data such as passwords, since most of our data channels aren't encrypted at the moment.
+3. If you witness a server crashing, please wait 2-3 minutes for the server to restart and try to log in again.
+4. Finally, we kindly ask you not to meddle with our public services.
 
-1. Don't store IMPORTANT data in 9mine. The user-data will be erased on every 9minegrid restart, this can happen at any time because 9mine is in the active stage of development and we often fix critical problems
-2. Don't use passwords and other sensitive data in 9mine, at this moment, 9mine does not use encrypted data channels between client and server, all data is transmitted in PLAIN TEXT(!!!)
-3. Please, don't hack our public services and servers, we don't have any security protection.
-4. If the server suddenly crashes with an error, please wait 2-3 minutes and log in again - the server restarts automatically.
+We hope you have a fun experience.
 
-  
-# I want to try
+# Try it out
 
-
-Just install minetest client [in any way convenient for you](https://www.minetest.net/downloads/), the client is available for Win/OSX/Linux/BSD platforms, and connect to the **demo.metacoma.io:30000** server. That's all!
+All you need to connect to connect to our demo server `demo.metacoma.io:30000` is a minetest client, available for [download](https://www.minetest.net/downloads/) and installation on all of the major platforms.
 
 # What is 9mine
 
-The main goal of our research - is a try to provide a multi-user UX ecosystem for visualization and collaborative interaction with different entities. 
+9mine is a research project with the goal of providing a visual environment for collaborative interaction with entities living in the 9p universe. The basic toolset provides familiar operations on files and trees, like mounting remote file trees, creating and removing files, and reading and writing (editing) their contents. This may not sound like much, but with the appropriate file servers the possibilities are almost endless. The basic tools are complemented with a convenient [service registry browser](http://man.cat-v.org/inferno/4/registry), a manual page reader, and many more.
 
-To achieve that goal, we are using powerful technologies under the hood, like inferno and 9front operating systems and Kubernetes as a deployment platform.
+(TODO: i think we need more detail on the general idea before diving into details.  what are the examples of these entities, what sort of interactions with them are possible, how is the collaboration part working? i think this makes more sense to present as a narrated video, but we still need a summary text that doesn't stink too much of marketing bullshit :D)
 
-Technically, 9mine it's [minetest module](https://wiki.minetest.net/Mods), written in Lua programming language, that uses [lua9p library](https://github.com/iru-/lua9p/) library for connection through the [9p2000](http://9p.cat-v.org/)(also known as Styx) protocol to the remote 9p [fileservers](http://doc.cat-v.org/plan_9/4th_edition/papers/net/) over TCP. 
-Also for the internal representation and navigation on file graphs, 9imne uses [graphviz](https://graphviz.org/) library. 
+Technically, 9mine is a [minetest game](https://wiki.minetest.net/Mods) written in Lua programming language. It uses [9p2000](http://9p.cat-v.org/) protocol through the [lua9p library](https://github.com/iru-/lua9p/) for connecting with many of our own backend or external services, with the internal file world represented by the [graphviz](https://graphviz.org/) library.
 
-For example, the basic view of a simple file tree
-![](https://i.imgur.com/Kk51qmG.jpg)
-
-9mine provides basic graphical tools and mechanisms for interacting with 9p world, like attach remote filesystem, create, write, read files and directories, [ndb/registry](http://man.cat-v.org/inferno/4/registry) browser and [read manuals](http://man.cat-v.org/)
-
+The infrastructural core of our solution is made up of the Inferno and 9front operating systems, using Kubernetes as a deployment platform.
 
 # What is 9minegrid
 
-9minegrid is a public 9p grid that was specially created for public access and demo purposes.
+9minegrid is our public 9p grid specially created for public access and demo purposes. It consists of a dynamic set of Inferno instances running inside Docker containers running inside Kubernetes pods, and a single shared 9front instance running in its own virtual machine.
 
-In technical terms, 9minegrid is a set of inferno-os emulators, that started inside docker containers, that running inside Kubernetes pods, and also one virtual machine puff.a-b.xyz (special thanks to @okvik (kvik)) that provides for 9mine users the ability to use home-platforms based on 9front OS.
+9minegrid provides many services, some directly visible and usable by users and others which form the backend.
 
-9minegrid provides the following functionality for 9mine users:
-1. Personal home 9p namespace per each user. After connecting the 9mine user to the 9minegrid, a special environment is created for the user, which is based either on inferno-os or on 9front os -it depends on the user's choice. These namespaces have one unique feature - they (namespaces) have a special file server cmdchan, which provides the ability to run shell commands.
-2. Registry of public 9p fileservers, for ease of use and connection.
-3. Registry of users 9p fileservers, that is used to connect the user to their home 9p namespace (also known as a home platform). 
-4. Gridfiles - special 9p file server that stores the files necessary for 9minegrid to work
-5. Manualfs - another special 9p fileserver that stores manual pages for the inferno-os.
-6. User management fileserver used to create 9minegrid users namespaces 
+Most important 9minegrid service is the one providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run arbitrary shell commands from within that namespace. This functionality is provided by the so-called `cmdchan` interface. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
 
+User namespaces (represented as 9p services) are enumerated by an internal 9p service registry. Another registry is used to enumerate various other public services that 9mine users can mount and use. Some of these services are offered by the 9minegrid itself while others are hosted externally by many different people and organizations.
+
+Some examples of 9minegrid services include:
+1. Gridfiles — a storage server for 9minegrid files,
+2. Manualfs — a server of preformatted Inferno manual pages,
+3. User management file server — a driver used to create users' namespaces
+
+Some examples of external and services include:
+1. RFC file server — providing reading access to RFC documents,
+2. [TODO add some more interesting ones]
 
 # 9minegrid architecture
-Most of the 9minegrid services is inferno emulator running inside docker container, which,  in turn, work inside kubernetes pods. 
 
-There are only one exception - 9front.demo.metacoma.io (puff.a-b.xyz, thank you for @okvik kvik again) for hosting "9front home" platforms (9p namespaces) inside 9mingrid.
+As we said above, most of the 9minegrid services are running inside Inferno emulator instances running inside Docker running inside Kubernetes pods. Additionally, the 9front namespaces are provided by a separate 9front machine.
 
-We are using helm for deployment of core 9minegrid services. The repository of helm charts you can find here [https://github.com/9mine/charts](https://github.com/9mine/charts)
+We are using `helm` for deployment of core 9minegrid services. The repository of our helm charts can be found here: [](https://github.com/9mine/charts)
 
-On each git commit in charts repository, github will trigger [release pipeline](https://github.com/9mine/charts/blob/main/.github/workflows/release.yaml) in github actions, that build and publish helm repo to [github pages site](https://9mine.github.io/charts)
+A commit in the charts repository will trigger a [release pipeline](https://github.com/9mine/charts/blob/main/.github/workflows/release.yaml) that builds and publishes the helm repo to a [github pages site](https://9mine.github.io/charts)
 
-[9minegrid-infra](https://github.com/9mine/9minegrid-infra) repo contains helm values for deployment helm charts.
+[9minegrid-infra](https://github.com/9mine/9minegrid-infra) repository contains helm values for helm deployment charts.
 
 The full 9minegrid deployment procedure looks like:
 
@@ -107,7 +103,8 @@ $ helm upgrade --install manuals 9mine/inferno --version 0.4.3 -f ./manuals.yml
 # install minetest server with 9mine mod
 $ helm upgrade --install minetest 9mine/minetest --version 0.2.1 -f ./minetest.yml
 ```
-All required docker images are available on docker hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
+
+All Docker images we use are available on Docker Hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
 
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
 
