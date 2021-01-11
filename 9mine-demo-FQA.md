@@ -33,11 +33,7 @@
 
 ### 5.8 [Move](#move)
 
-6. Limitations
-
-   6.1 Blocking I/O operations
-  
-   6.2 No auth
+### 6. [Limitations](#Limitations)
 
 7. Use 9mine at localhost
    
@@ -364,7 +360,7 @@ grid/reglisten -A -r user $USERNAME 'tcp!*!'^$PORT { export / & }
 Also, the full workflow you can find here
 https://github.com/9mine/9minegrid-infra/blob/055cd293a993b5d9850e29a87c2e9b8c0b6714d8/user-registry.yml#L66
 
-# 9front platform
+# 9front platforms
 
 Let's take a look at what happens when 9minegrid user has selected 9front os as the home platform.
 
@@ -485,4 +481,24 @@ _Click to watch the video_
 
 [![move](https://img.youtube.com/vi/p_Lw2uuyJHg/0.jpg)](https://youtu.be/p_Lw2uuyJHg)
 
+# Limitations
+
+* Blocking I/O network operations. 
+* 9p authentication/authorization is doesn't support 
+
+  Github issue [#7](https://github.com/iru-/lua9p/issues/7)
+
+* Minetest doesn't support draw the lines between nodes/entities.
+
+  Github issue [#10593](https://github.com/minetest/minetest/issues/10593)
+
+  PR in WIP state [#1069](https://github.com/minetest/minetest/pull/10619)
+
+* Can't load dynamic minetest entities in runtime.
+
+  9mine provides the ability to load Lua code from remote 9p fileserver, but minetest doesn't support register new entities in the runtime.
+   
+  Github issue [#10347](https://github.com/minetest/minetest/issues/10347#issuecomment-683320039)
+  
+  
 
