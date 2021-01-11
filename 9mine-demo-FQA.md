@@ -313,7 +313,8 @@ How it looks in 9mine. _Click to watch the video_
 # Inferno platforms
 
 Let's take a look at what happens when 9mine write username to 'user' file
-As described in [9minegrid user platforms](#9minegrid-user-platforms) chapter, the inferno platforms are created by writing a username to  `/n/9minegrid/user/user` file.
+
+As described in [9minegrid user platforms](#9minegrid-user-platforms) chapter, the inferno platforms were created by writing a username to  `/n/9minegrid/user/user` file.
 
 Let's look at it in more detail
 ```shell
@@ -329,16 +330,12 @@ tcp!user.demo.metacoma.io!30101
 ```shell
 file2chan $CMD_CHAN_DIR^/user {
  if {~ ${rget offset} 0} {
-   cat $output_file | putrdata
-   rm $output_file
- } {
-   rread ''
- }
+ # ...
 } {
   os /bin/sh /usr/inferno-os/9mine/newuser.sh ${rget data} >$output_file >>[2]$output_file 
 }
 ```
-`/usr/inferno-os/9mine/newuser.sh` creates a new file tree, finds a free TCP port to export] 9p filesystem, and starts a new instance of linux inferno emulator. As you can remember, all these actions happen in docker container, inside kubernetes pod.
+[`/usr/inferno-os/9mine/newuser.sh`](https://github.com/9mine/9minegrid-infra/blob/master/gridfiles.yml#L82) creates a new file tree, finds a free TCP port to export] 9p filesystem, and starts a new instance of linux inferno emulator. As you can remember, all these actions happen in docker container, inside kubernetes pod.
 
 ```shell
 # create a file tree 
@@ -388,7 +385,7 @@ echo $CPU_PASSWORD | drawterm -G -h $CPU_HOST -a $CPU_HOST -u $CPU_USER -c "    
   '
 " &
 ```
-The namespace "entrypoint" is  `newuser.rc` script for configuring the new namespace, find free TCP port to export 9p fileserver, and registrer it in user-registry at `tcp!registry.demo.metacoma.io!30099` using 9front implementation of [gridlisten1](http://wiki.9gridchan.org/gridlisten1/index.html) by [@microftiv](http://wiki.9gridchan.org/Mycroftiv_dev_notes/index.html)
+The [`/n/gridfiles/9mine/files/9front/newuser.rc`](https://github.com/9mine/9minegrid-infra/blob/master/gridfiles.yml#L82) rc script is used for configure the new namespace, find free TCP port to export 9p fileserver, and registrer it in user-registry at `tcp!registry.demo.metacoma.io!30099` using 9front implementation of [gridlisten1](http://wiki.9gridchan.org/gridlisten1/index.html) by [@microftiv](http://wiki.9gridchan.org/Mycroftiv_dev_notes/index.html)
 
 ```shell
 MIN_PORT=40000
@@ -403,7 +400,7 @@ myip=9front.demo.metacoma.io
 /n/gridfs/amd64/bin/gridlisten1 -d $NAME -tv 'tcp!*!'$PORT exportfs -r / &
 ```
 
-`/n/gridfiles/9mine/files/9front/9mine.ns` is a typical 9front namespace
+[`/n/gridfiles/9mine/files/9front/9mine.ns`](https://github.com/9mine/9minegrid-infra/blob/a741a31ffbe6e319c52bf59a2415b86b55bd1e41/gridfiles.yml#L46) is a typical 9front namespace
 ```shell
 bind  /root /root
 mount -aC '#s/boot' /root
