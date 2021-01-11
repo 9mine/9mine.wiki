@@ -50,30 +50,30 @@ All you need to connect to connect to our demo server `demo.metacoma.io:30000` i
 
 # What is 9mine
 
-9mine is a research project with the goal of providing a visual environment for collaborative interaction with entities living in the 9p universe. The basic toolset provides familiar operations on files and trees, like mounting remote file trees, creating and removing files, and reading and writing (editing) their contents. This may not sound like much, but with the appropriate file servers the possibilities are almost endless. The basic tools are complemented with a convenient [service registry browser](http://man.cat-v.org/inferno/4/registry), a manual page reader, and many more.
+9mine is a research project with the goal of providing a visual environment for collaborative interaction with entities living in the 9p universe. The basic toolset provides familiar operations on files and trees, like mounting remote file trees, creating and removing files, and reading and writing (editing) their contents. This may not sound like much, but with the appropriate file servers the possibilities are almost endless. The basic tools are complemented with a convenient [service registry browser](http://man.cat-v.org/inferno/4/registry), a manual page reader, and many more to come.
 
-(TODO: i think we need more detail on the general idea before diving into details.  what are the examples of these entities, what sort of interactions with them are possible, how is the collaboration part working? i think this makes more sense to present as a narrated video, but we still need a summary text that doesn't stink too much of marketing bullshit :D)
-
-Technically, 9mine is a [minetest game](https://wiki.minetest.net/Mods) written in Lua programming language. It uses [9p2000](http://9p.cat-v.org/) protocol through the [lua9p library](https://github.com/iru-/lua9p/) for connecting with many of our own backend or external services, with the internal file world represented by the [graphviz](https://graphviz.org/) library.
-
-The infrastructural core of our solution is made up of the Inferno and 9front operating systems, using Kubernetes as a deployment platform.
+Technically, 9mine is a [minetest game](https://wiki.minetest.net/Mods) written in Lua programming language. It uses [9p2000](http://9p.cat-v.org/) protocol through the [lua9p library](https://github.com/iru-/lua9p/) for connecting to and interacting with many 9p services, with the internal file world represented by the [graphviz](https://graphviz.org/) library.
 
 # What is 9minegrid
 
+The infrastructural core of our solution is made up of the Inferno and 9front operating systems, using Kubernetes as a deployment platform.
+
 9minegrid is our public 9p grid specially created for public access and demo purposes. It consists of a dynamic set of Inferno instances running inside Docker containers running inside Kubernetes pods, and a single shared 9front instance running in its own virtual machine.
 
-9minegrid provides many services, some directly visible and usable by users and others which form the backend.
+Many services are provided, some directly visible and usable by users and others which form different parts of the backend.
 
-Most important 9minegrid service is the one providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run arbitrary shell commands from within that namespace. This functionality is provided by the so-called `cmdchan` interface. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
+Most important service is the one providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run arbitrary shell commands from within that namespace. This functionality is provided by the so-called `cmdchan` interface. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
 
 User namespaces (represented as 9p services) are enumerated by an internal 9p service registry. Another registry is used to enumerate various other public services that 9mine users can mount and use. Some of these services are offered by the 9minegrid itself while others are hosted externally by many different people and organizations.
 
 Some examples of 9minegrid services include:
+
 1. Gridfiles — a storage server for 9minegrid files,
 2. Manualfs — a server of preformatted Inferno manual pages,
 3. User management file server — a driver used to create users' namespaces
 
 Some examples of external and services include:
+
 1. RFC file server — providing reading access to RFC documents,
 2. [TODO add some more interesting ones]
 
@@ -104,7 +104,7 @@ $ helm upgrade --install manuals 9mine/inferno --version 0.4.3 -f ./manuals.yml
 $ helm upgrade --install minetest 9mine/minetest --version 0.2.1 -f ./minetest.yml
 ```
 
-All Docker images we use are available on Docker Hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
+All Docker images we use are available on the Docker Hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
 
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
 
