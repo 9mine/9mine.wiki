@@ -24,18 +24,8 @@
 ### 5.7 [Copy](#copy)
 ### 5.8 [Move](#move)
 ### 6. [Limitations](#Limitations)
-
-7. Use 9mine at localhost
-   
-   7.1 Install 9mine 
-
-   7.2 Install 9minegrid
-
-8. Feedback
-   
-   8.1 Github issue flow
-   
-   8.2 I want to contribute!
+### 7. [Feedback](#feedback)
+### 8. [Acknowledgements](#acknowledgements)
 
 ***
 
