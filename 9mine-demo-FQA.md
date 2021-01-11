@@ -13,7 +13,7 @@
 ### 3.4.1 [Cmdchan](#cmdchan)
 ### 3.4.2 [Inferno-based home platform](#inferno-platforms)
 ### 3.4.3 [9front-based home platform](#9front-platforms)
-
+### 4. [Execfuse-jinja2](#execfuse-jinja2)
 
 ### 5. Feature list
 
@@ -430,6 +430,67 @@ bind -a '#I' /net
 mount -a '#s/cs' /net
 mount -a '#s/dns' /net
 ```
+
+# execfuse-jinja2
+
+[Execfuse-jinja2](https://github.com/9mine/execfuse-jinja2) is a tool that provided the ability to prototype and deploy in 9minegrid abstract filesystems in record time.
+
+Execfuse-jinja2 based on [vi/execfuse](https://github.com/vi/execfuse) fuse file system, and jinja2 template engine, and very similiar for 9front [execfs](http://felloff.net/usr/cinap_lenrek/execfs.tgz) 
+
+For example, here is the [fs definition](https://github.com/9mine/9mine-periodic-table/blob/1f02c0edb098a7b0c8e713e74073b8c2efe6f028/values.yaml#L34) for the periodic table.
+
+```yaml
+  fs:
+    "/":                                                    
+      cache: 3600 #in second
+      readdir: 
+        sh: |
+          lynx -nonumbers -dump -width 256 https://en.wikipedia.org/wiki/List_of_chemical_elements | grep -E '^   [0-9]+ [A-Z]' | awk '{print $2}'
+        lua: print(".readdir.lua /")
+      getattr: 
+        sh: *dir
+        lua: print(".getattr.lua /")
+      "/[A-Za-z]+": #                                           # /<element_name>
+        cache: 3600000 #in second
+        name: element_name
+        getattr: 
+          sh: *dir
+          lua: print(".getattr.lua /<element_name>")
+        readdir: 
+          list:
+            - name
+            - density
+            - melt
+            - number
+            - period
+            - phase
+            - image
+          lua: print(".readdir.lua /<element_name>")
+  
+        "/image":
+          cache: 9600 # in seconds
+          read_file: 
+            sh: |
+              curl https://www.inorganicventures.com/pub/media/inorganicperiodictable/elements/${element_name} | convert gif:- png:-
+            lua: print(".read_file.lua /<element_name>/<property>")
+          getattr: 
+            sh: *file
+            lua: | 
+              texture.download_from_9p(platform.conn.attachment, entry.path .. "/image", element_name .. ".png")
+              texture.set_texture(entity, element_name .. ".png", "cube")
+              minetest.chat_send_all("loaded")  
+        "/[a-z]+":	
+          <<: *is_file	
+          cache: 9600 # in seconds	
+          name: element_property	
+          read_file: 	
+            sh: |
+              curl https://raw.githubusercontent.com/Bowserinator/Periodic-Table-JSON/master/periodic-table-lookup.json | jq -r '.[] |                 select(.symbol? and .symbol == "'${element_name}'").'${element_property}
+```
+
+And how it looks in 9minegrid:
+
+[![peridoic table](https://img.youtube.com/vi/MK2u67K0u2g/0.jpg)](https://youtu.be/MK2u67K0u2g)
 
 
 
