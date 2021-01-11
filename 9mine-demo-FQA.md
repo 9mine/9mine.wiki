@@ -60,7 +60,7 @@ The infrastructural core of our solution is made up of the Inferno and 9front op
 
 9minegrid is our public 9p grid specially created for public access and demo purposes. It consists of a dynamic set of Inferno instances running inside Docker containers running inside Kubernetes pods, and a single shared 9front instance running in its own virtual machine.
 
-Many services are provided, some directly visible and usable by users and others which form different parts of the backend.
+Many different services are provided, some of which are directly visible and usable by users, while others form different parts of the backend.
 
 Most important service is the one providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run arbitrary shell commands from within that namespace. This functionality is provided by the so-called `cmdchan` interface. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
 
@@ -81,7 +81,8 @@ Some examples of external and services include:
 
 As we said above, most of the 9minegrid services are running inside Inferno emulator instances running inside Docker running inside Kubernetes pods. Additionally, the 9front namespaces are provided by a separate 9front machine.
 
-We are using `helm` for deployment of core 9minegrid services. The repository of our helm charts can be found here: [](https://github.com/9mine/charts)
+We are using `helm` for deployment of core 9minegrid services.
+The helm charts can be found in our [charts](https://github.com/9mine/charts) repository.
 
 A commit in the charts repository will trigger a [release pipeline](https://github.com/9mine/charts/blob/main/.github/workflows/release.yaml) that builds and publishes the helm repo to a [github pages site](https://9mine.github.io/charts)
 
