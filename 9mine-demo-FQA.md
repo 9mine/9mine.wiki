@@ -14,25 +14,15 @@
 ### 3.4.2 [Inferno-based home platform](#inferno-platforms)
 ### 3.4.3 [9front-based home platform](#9front-platforms)
 ### 4. [Execfuse-jinja2](#execfuse-jinja2)
-
-### 5. Feature list
-
+### 5. [Feature list](#9mine-feature-list)
 ### 5.1 [Registry browser](#registry-browser) 
-
 ### 5.2 [Execute shell commands](#execute-shell-commands)
-
 ### 5.3 [File I/O operations](#file-io-operations)
-
 ### 5.4 [Whereis tool](#whereis-tool)
-
 ### 5.5 [Change directory](#change-directory)
-
 ### 5.6 [Reading man pages](#reading-man-pages)
-
 ### 5.7 [Copy](#copy)
-
 ### 5.8 [Move](#move)
-
 ### 6. [Limitations](#Limitations)
 
 7. Use 9mine at localhost
@@ -492,7 +482,19 @@ And how it looks in 9minegrid:
 
 [![peridoic table](https://img.youtube.com/vi/MK2u67K0u2g/0.jpg)](https://youtu.be/MK2u67K0u2g)
 
+Other examples 
 
+Kubernetes 
+
+[![kubernetes](https://img.youtube.com/vi/HFgZQHYZGTo/0.jpg)](https://youtu.be/HFgZQHYZGTo)
+
+[Yandex cloud](https://github.com/9mine/9mine-yandex-cloud-fs/blob/main/values.yml) 
+
+[![yandex cloud](https://img.youtube.com/vi/PBNKzulPxl0/0.jpg)](https://youtu.be/PBNKzulPxl0) 
+
+[Serverless (sls) framework](https://github.com/9mine/9mine-serverless-fs/blob/master/values.yaml)
+
+# 9mine feature list
 
 # Registry browser
 
