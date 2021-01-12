@@ -54,6 +54,8 @@ All you need to connect to connect to our demo server `demo.metacoma.io:30000` i
 
 Technically, 9mine is a [minetest game](https://wiki.minetest.net/Mods) written in Lua programming language. It uses [9p2000](http://9p.cat-v.org/) protocol through the [lua9p library](https://github.com/iru-/lua9p/) for connecting to and interacting with many 9p services, with the internal file world represented by the [graphviz](https://graphviz.org/) library.
 
+![](https://i.imgur.com/Kk51qmG.jpg)
+
 # What is 9minegrid
 
 The infrastructural core of our solution is made up of the Inferno and 9front operating systems, using Kubernetes as a deployment platform.
