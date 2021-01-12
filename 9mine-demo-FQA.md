@@ -553,5 +553,13 @@ _Click to watch the video_
    
   Github issue [#10347](https://github.com/minetest/minetest/issues/10347#issuecomment-683320039)
   
-  
+# Feedback
+
+One of the main goals it collecting feedback from users.
+
+If you have any questions, feature requests, ideas or you are faced with a bug, feel free to create the new github issue inside [9mine/9mine repository](https://github.com/9mine/9mine/issues).
+
+Also, we have discord room `#9mine` in  `#9fans` discord: https://discord.gg/CNfmukrP45
+
+
 
