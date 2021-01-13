@@ -25,7 +25,7 @@
 ### 5.8 [Move](#move)
 ### 6. [Limitations](#Limitations)
 ### 7. [Feedback](#feedback)
-### 7.1 [I want to join!](#i-want-to-contribute)
+### 7.1 [I want to contribute!](#i-want-to-contribute)
 ### 8. [Acknowledgements](#acknowledgements)
 
 ***
