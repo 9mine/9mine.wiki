@@ -569,11 +569,11 @@ O yeah! Cool
 
 # Acknowledgements
 
-We express our gratitude for the hard work and help to:
-
-* dievri
-* kvik
-* mycroftiv
-* henesy
-* sigrid
-* sirjofri
+* [dievri](https://github.com/dievri)
+* [kvik](http://a-b.xyz/)
+* [mycroftiv](http://9gridchan.org/)
+* [henesy](https://seh.dev/)
+* [sigrid](https://ftrv.se/_about)
+* [sirjofri](https://sirjofri.de/)
+* [iru-](https://github.com/iru-)
+* [vi](https://github.com/vi)
