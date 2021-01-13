@@ -25,6 +25,7 @@
 ### 5.8 [Move](#move)
 ### 6. [Limitations](#Limitations)
 ### 7. [Feedback](#feedback)
+### 7.1 [I want to join!](#i-want-to-contribute)
 ### 8. [Acknowledgements](#acknowledgements)
 
 ***
@@ -557,9 +558,22 @@ _Click to watch the video_
 
 One of the main goals it collecting feedback from users.
 
-If you have any questions, feature requests, ideas or you are faced with a bug, feel free to create the new github issue inside [9mine/9mine repository](https://github.com/9mine/9mine/issues).
+If you have any questions, feature requests, ideas, or you are faced with a bug, feel free to create the new github issue inside [9mine/9mine repository](https://github.com/9mine/9mine/issues).
 
 Also, we have discord room `#9mine` in  `#9fans` discord: https://discord.gg/CNfmukrP45
 
+# I want to contribute
+O yeah! Cool
 
 
+
+# Acknowledgements
+
+We express our gratitude for the hard work and help to:
+
+* dievri
+* kvik
+* mycroftiv
+* henesy
+* sigrid
+* sirjofri
