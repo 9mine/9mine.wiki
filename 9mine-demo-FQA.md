@@ -66,7 +66,7 @@ Many services are provided by these instances, some of which are intended to be 
 
 We use the concept of service registries -- as implemented by Inferno's [ndb/registry(4)](http://man.cat-v.org/inferno/4/registry) -- to keep track of our own services, but also of other interesting services provided by different people.
 
-Our most important service is the one providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run shell commands inside its context. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
+Our most important service is providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run shell commands inside its context. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
 
 A dedicated service registry called the "user registry" is used to keep track of the active user namespaces. [...]
 
