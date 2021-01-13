@@ -70,7 +70,7 @@ Our most important service is providing on-demand namespaces for 9mine users. A 
 
 A dedicated service registry called the "user registry" is used to keep track of the active user namespaces. [...]
 
-Another registry is used to enumerate various other public services that 9mine users can mount and use. Some of these services are hosted on the 9minegrid itself while others are maintained by many different people and organizations.
+Another registry is used to enumerate various other public services that 9mine users can mount and use. Some of these services are hosted on the 9minegrid itself while others are maintained by other people.
 
 Some examples of 9minegrid services include:
 
