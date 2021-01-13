@@ -23,9 +23,8 @@
 ### 5.6 [Reading man pages](#reading-man-pages)
 ### 5.7 [Copy](#copy)
 ### 5.8 [Move](#move)
+### 7. [Feedback and contributions](#feedback-and-contributions)
 ### 6. [Limitations](#Limitations)
-### 7. [Feedback](#feedback)
-### 7.1 [I want to contribute!](#i-want-to-contribute)
 ### 8. [Acknowledgements](#acknowledgements)
 
 ***
@@ -63,11 +62,15 @@ The infrastructural core of our solution is made up of the Inferno and 9front op
 
 9minegrid is our public 9p grid specially created for public access and demo purposes. It consists of a dynamic set of Inferno instances running inside Docker containers running inside Kubernetes pods, and a single shared 9front instance running in its own virtual machine.
 
-Many different services are provided, some of which are directly visible and usable by users, while others form different parts of the backend.
+Many services are provided by these instances, some of which are intended to be directly usable by users, while others form parts of the backend.
 
-Most important service is the one providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run arbitrary shell commands from within that namespace. This functionality is provided by the so-called `cmdchan` interface. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
+We use the concept of service registries -- as implemented by Inferno's [ndb/registry(4)](http://man.cat-v.org/inferno/4/registry) -- to keep track of our own services, but also of other interesting services provided by different people.
 
-User namespaces (represented as 9p services) are enumerated by an internal 9p service registry. Another registry is used to enumerate various other public services that 9mine users can mount and use. Some of these services are offered by the 9minegrid itself while others are hosted externally by many different people and organizations.
+Our most important service is the one providing on-demand namespaces for 9mine users. A namespace is a base working environment based on either Inferno or 9front operating systems which provides the ability to run shell commands inside its context. Users can select between either of these environments as their home platform, depending on where they feel more comfortable.
+
+A dedicated service registry called the "user registry" is used to keep track of the active user namespaces. [...]
+
+Another registry is used to enumerate various other public services that 9mine users can mount and use. Some of these services are hosted on the 9minegrid itself while others are maintained by many different people and organizations.
 
 Some examples of 9minegrid services include:
 
@@ -75,14 +78,16 @@ Some examples of 9minegrid services include:
 2. Manualfs — a server of preformatted Inferno manual pages,
 3. User management file server — a driver used to create users' namespaces
 
-Some examples of external and services include:
+Some examples of externaly provided services include:
 
 1. RFC file server — providing reading access to RFC documents,
 2. [TODO add some more interesting ones]
 
-# 9minegrid architecture
+# 9minegrid infrastructure
 
-As we said above, most of the 9minegrid services are running inside Inferno emulator instances running inside Docker running inside Kubernetes pods. Additionally, the 9front namespaces are provided by a separate 9front machine.
+In the following sections we provide more details on behind the scenes aspects of the 9mine project.
+
+As we said above, most of the 9minegrid services are running inside Inferno emulator instances running inside Docker running inside Kubernetes pods. Additionally, the 9front namespaces are provided by a manually deployed 9front machine.
 
 We are using `helm` for deployment of core 9minegrid services.
 The helm charts can be found in our [charts](https://github.com/9mine/charts) repository.
@@ -108,41 +113,22 @@ $ helm upgrade --install manuals 9mine/inferno --version 0.4.3 -f ./manuals.yml
 $ helm upgrade --install minetest 9mine/minetest --version 0.2.1 -f ./minetest.yml
 ```
 
-All Docker images we use are available on the Docker Hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
+All Docker images in use are publically available on the Docker Hub: [https://hub.docker.com/u/9mine](https://hub.docker.com/u/9mine)
 
 ![9minegrid arch](https://i.imgur.com/R9X5F6b.png)
 
-# Public registry of registries
+# Service registries
 
-In order to simplify the introduction into the amazing 9p world, we made a public registry of registries or "meta registry" that contains a list of all 9p public fileservers (without authentication) 
+## Public registry
 
-The registry is based on [ndb/registry(4)](http://man.cat-v.org/inferno/4/registry) inferno tool and you can easily mount it straight form 9front/inferno
+Mounting the public service registry from Inferno:
 
 ```
 ; mount -A tcp!registry.demo.metacoma.io!30099 /mnt/registry
 ```
-And then you have able to get a list of public 9p fileserver
-```
-; cat /mnt/registry/index
-tcp!registry.demo.metacoma.io!30099 icon https://avatars0.githubusercontent.com/u/5146707?s=460&u=e6f304251aeaf8e719f6f1a41cc536f89aba317f&v=4 description 'Global registry' contact 9mine type registry
-tcp!registry.demo.metacoma.io!30100 icon https://avatars0.githubusercontent.com/u/5146707?s=460&u=e6f304251aeaf8e719f6f1a41cc536f89aba317f&v=4 description '9mine user registry' contact 9mine type registry
-tcp!registry.9gridchan.org!6675 icon https://safebytes.com/wp-content/uploads/2017/02/registry-icon.jpg description '9gridchan registry' contact mycroftiv type registry
-tcp!registry.9gridchan.org!7675 icon https://camo.githubusercontent.com/3f0e8eeb989a431168db50524198fddd4b31c25dbc88f8a3d66090bd0b6096b4/68747470733a2f2f7777772e646f636b65722e636f6d2f73697465732f64656661756c742f66696c65732f6f79737465722d72656769737472792d332e706e67 description '9gridchan public registry' contact mycroftiv type registry
-tcp!docs.a-b.xyz!909 icon https://image.flaticon.com/icons/png/512/2415/2415130.png description docs contact kvik type fileserver
-tcp!oat.nine.sirjofri.de!564 icon http://oat.nine.sirjofri.de/share.png description 'sirjofri fileserver' contact sirjofri type fileserver
-tcp!ftrv.se!564 icon https://pbs.twimg.com/media/DfQ5r3GW0AAwqQj.png:larg description 'sigrid fileserver' contact sigrid type fileserver
-tcp!9p.io!564 icon https://pspodcasting.net/dan/blog/2019/images/bunny_white.png description 9p.io contact 9p.io type fileserver
-tcp!postnix.pw!564 icon https://avatars2.githubusercontent.com/u/1994498?s=460&u=b518fec9fae7d02f3d12028f1c7ec8aa7bf9cdb9&v=4 description postnix contact henesy type fileserver
-tcp!postnix.pw!626 icon https://avatars2.githubusercontent.com/u/1994498?s=460&u=b518fec9fae7d02f3d12028f1c7ec8aa7bf9cdb9&v=4 description 'Audio manuals' contact henesy type fileserver
-tcp!postnix.pw!465 icon https://avatars2.githubusercontent.com/u/1994498?s=460&u=b518fec9fae7d02f3d12028f1c7ec8aa7bf9cdb9&v=4 description 'The web mirrors of misc (9) projects' contact henesy type fileserver
-tcp!contrib.9front.org!564 icon http://iwp9.org/glenda.png description contrib contact 9front type fileserver
-tcp!9front.org!7734 icon http://iwp9.org/glenda.png description contrib contact 9front type fileserver
-tcp!coeus.antares-labs.eu!65009 icon http://iwp9.org/glenda.png description gridbiblia contact gridbiblia type fileserver
-tcp!kamalatta.ddnss.de!999 icon https://photos.smugmug.com/PAGES/Webitems/i-D574vN4/1/739083c8/L/STOCK_IMAGES-1-L.png description guestbook contact kamalatta type fileserver
-tcp!kamalatta.ddnss.de!9997 icon https://www.pngfind.com/pngs/m/285-2855578_png-file-svg-icon-chat-png-transparent-png.png description chat contact kamalatta type fileserver
-```
 
-Also, you can use [ndb/regqery(4)](http://man.cat-v.org/inferno/4/registry) tool to filter that list, for example, let's find the 9p fileservers with type "registry" 
+Use the [ndb/regquery](http://man.cat-v.org/inferno/4/registry) tool to query the available services. For example, to find all the available registries we can query for the key `type` with value `registry`:
+
 ```shell
 ; ndb/regquery -n type registry
 tcp!registry.demo.metacoma.io!30099
@@ -151,32 +137,37 @@ tcp!registry.9gridchan.org!6675
 tcp!registry.9gridchan.org!7675
 ```
 
-# 9minegrid user registry
+The service index is a text file which can be queried manually as well. To list the entire index we can use `cat(1)`:
 
-User registry is a public registry, listen on `tcp!registry.demo.metacoma.io:30100`, this registry contains a list of 9minegrid users namespaces.
+```
+; cat /mnt/registry/index
+...
+tcp!docs.a-b.xyz!909 icon https://image.flaticon.com/icons/png/512/2415/2415130.png description docs contact kvik type fileserver
+tcp!ftrv.se!564 icon https://pbs.twimg.com/media/DfQ5r3GW0AAwqQj.png:larg description 'sigrid fileserver' contact sigrid type fileserver
+tcp!9p.io!564 icon https://pspodcasting.net/dan/blog/2019/images/bunny_white.png description 9p.io contact 9p.io type fileserver
+...
+```
 
-Using user-registry, 9minegrid determines which 9p namespace belongs to which user.
+Other text processing tools can be used in obvious ways to filter the index.
 
-For example, the following commands executed when user `alice` connects to the 9minegrid first time
+## 9minegrid user registry
+
+User registry, available on `tcp!registry.demo.metacoma.io:30100`, contains an index of active user namespaces and is used to map users to their namespaces.
+
+For example, when the user alice connects to 9minegrid the user registry is consulted to see if alice has an active namespace, similar to the following:
+
 ```sh
-# mount registry
 ; mount -A tcp!registry.demo.metacoma.io!30100 /mnt/registry
 ; cat /mnt/registry/index
 tcp!user.demo.metacoma.io!30101 description 'user management'
-tcp!alicen3.users.demo.metacoma.io!30102 user alicen3
-tcp!9front.demo.metacoma.io!40006 is sashko mountpoint unknown service exportfs sys puff
-tcp!9front.demo.metacoma.io!40007 is alicsn mountpoint unknown service exportfs sys puff
-tcp!manuals.demo.metacoma.io!30088 description manuals
-tcp!alicsn.users.demo.metacoma.io!30103 user alicsn
-tcp!9front.demo.metacoma.io!40008 is arch mountpoint unknown service exportfs sys puff
-tcp!arch.users.demo.metacoma.io!30104 user arch
-tcp!9front.demo.metacoma.io!40009 is bc2 mountpoint unknown service exportfs sys puff
 tcp!alice.users.demo.metacoma.io!30105 user alice
-# find 9p namespace for user alice
+...
 ; ndb/regquery -n user alice
 tcp!alice.users.demo.metacoma.io!30105
 ```
 
+In this case the namespace already exists and the user is connected to it.
+If there is no existing namespace the user is prompted to create one. This is described in the next section.
 
 # 9minegrid user platforms
 ![](https://i.imgur.com/ME8uskN.png)
@@ -554,18 +545,11 @@ _Click to watch the video_
    
   Github issue [#10347](https://github.com/minetest/minetest/issues/10347#issuecomment-683320039)
   
-# Feedback
+# Feedback and contributions
 
-One of the main goals it collecting feedback from users.
+If you have any questions, ideas or feature requests, or if you've encountered a bug, please let us know by creating a Github issue on the [9mine](https://github.com/9mine/9mine/issues) repository.
 
-If you have any questions, feature requests, ideas, or you are faced with a bug, feel free to create the new github issue inside [9mine/9mine repository](https://github.com/9mine/9mine/issues).
-
-Also, we have discord room `#9mine` in  `#9fans` discord: https://discord.gg/CNfmukrP45
-
-# I want to contribute
-O yeah! Cool
-
-
+We'll also happily chat with you on the [9fans](https://discord.gg/CNfmukrP45) Discord server in the `#9mine` channel.
 
 # Acknowledgements
 
