@@ -62,7 +62,7 @@ The infrastructural core of our solution is made up of the Inferno and 9front op
 
 9minegrid is our public 9p grid specially created for public access and demo purposes. It consists of a dynamic set of Inferno instances running inside Docker containers running inside Kubernetes pods, and a single shared 9front instance running in its own virtual machine.
 
-Many services are provided by these instances, some of which are intended to be directly usable by users, while others form parts of the backend.
+Many services are provided by these instances, some of which are intended to be directly interacted with by users, while others form parts of the backend.
 
 We use the concept of service registries -- as implemented by Inferno's [ndb/registry(4)](http://man.cat-v.org/inferno/4/registry) -- to keep track of our own services, but also of other interesting services provided by different people.
 
@@ -158,10 +158,6 @@ For example, when the user alice connects to 9minegrid the user registry is cons
 
 ```sh
 ; mount -A tcp!registry.demo.metacoma.io!30100 /mnt/registry
-; cat /mnt/registry/index
-tcp!user.demo.metacoma.io!30101 description 'user management'
-tcp!alice.users.demo.metacoma.io!30105 user alice
-...
 ; ndb/regquery -n user alice
 tcp!alice.users.demo.metacoma.io!30105
 ```
